@@ -1,4 +1,12 @@
 ---
 import ComparisonPage from "../components/ComparisonPage.astro";
 ---
-<ComparisonPage cityA="Bali Canggu" cityB="Chiang Mai" path="/bali-vs-chiang-mai-digital-nomad-cost/" remoteWinner="Chiang Mai" longStayWinner="Chiang Mai" />
+<ComparisonPage cityA="Bali Canggu" cityB="Chiang Mai" path="/bali-vs-chiang-mai-digital-nomad-cost/" remoteWinner="Chiang Mai" longStayWinner="Chiang Mai">
+  <p slot="scenario-note">
+    <strong>Why the calculator may show a different runway:</strong> The prefills use scenario B's
+    $20,000 savings and $1,500 monthly income in USD, but the calculator starts with a 20% tax
+    reserve. In this example, that sets aside another $300 a month. To reproduce the table, choose
+    “Income already taxed” under “Income tax status.” Only use that setting for your own budget if
+    the income you enter is already after tax.
+  </p>
+</ComparisonPage>

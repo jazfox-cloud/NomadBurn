@@ -68,6 +68,7 @@ const costRows: [string, keyof CostBreakdown][] = [
     <div class="table-wrap"><table><thead><tr><th>Scenario</th><th>{cityA}</th><th>{cityB}</th><th>Difference</th><th>Readout</th></tr></thead><tbody>
       {scenarios.map((scenario) => { const a = decisionResult(cityA, scenario.savings, scenario.income); const b = decisionResult(cityB, scenario.savings, scenario.income); const difference = Number.isFinite(a.runwayMonths) && Number.isFinite(b.runwayMonths) ? Math.abs(a.runwayMonths - b.runwayMonths).toFixed(1) : "—"; return <tr><th>{scenario.name}: {money(scenario.savings)} saved<br />{money(scenario.income)}/mo income</th><td>{runwayText(a.runwayMonths)}<br />{money(a.monthlyNetCashflow)} cashflow</td><td>{runwayText(b.runwayMonths)}<br />{money(b.monthlyNetCashflow)} cashflow</td><td>{difference} months</td><td>{a.monthlyLivingCost > b.monthlyLivingCost ? cityA : cityB} has the higher modeled cost; rent and income create the largest swing.</td></tr>; })}
     </tbody></table></div>
+    <slot name="scenario-note" />
   </section>
 
   <section class="content-grid">
