@@ -61,6 +61,7 @@ const costRows: [string, keyof CostBreakdown][] = [
       <tbody>{costRows.map(([label, key]) => <tr><th>{label}</th>{lifestyles.flatMap((style) => [<td>{money(costBreakdown(cityA, style)[key])}</td>, <td>{money(costBreakdown(cityB, style)[key])}</td>])}</tr>)}</tbody>
     </table></div>
     <p class="source-note">The category split is an editorial allocation of the same city baseline used by the calculator. It does not create a second formula. One-time flights and personal taxes are excluded.</p>
+    <slot name="booking-note" />
   </section>
 
   <section class="content-panel">
